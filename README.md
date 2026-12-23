@@ -24,7 +24,7 @@ drift                1.658   10,905.69   14,806.92    14.0%
 mean                 2.328   15,314.77   17,386.15    22.9%
 ```
 
-- **50 tests**, Python 3.10–3.12, no runtime dependencies (matplotlib only for charts)
+- **50 tests**, Python 3.11–3.14, no runtime dependencies (matplotlib only for charts)
 - Baselines are first-class, because a model that cannot beat "next January looks
   like last January" is not worth running
 
