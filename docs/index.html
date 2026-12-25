@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-scene="holt" data-fx-compact="" data-look="lexend" data-hero="left" data-card="solid" data-motif="grid" data-backdrop="rings" data-world="lab">
+<html lang="en" data-scene="holt" data-fx-compact="" data-look="lexend" data-hero="left" data-card="solid" data-motif="grid" data-backdrop="rings" data-world="lab" data-live>
 <head>
   <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>forecast — Interactive Time Series Forecasting Demo</title>
-  <meta name="description" content="Holt-Winters, Holt, SES and baselines run live in the browser on sample monthly sales, with confidence bands and honest MASE against seasonal naive.">
+  <title>Time Series Forecasting: next year, tested on the last one</title>
+  <meta name="description" content="See what comes next for a monthly or daily series, then send the forecast back in time to check it would have been right. Use the samples, make a series up, or bring your own file.">
   <meta name="theme-color" content="#127ea5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#051117" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%232563eb'/><stop offset='1' stop-color='%237c3aed'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='system-ui' font-weight='bold'>~</text></svg>">
@@ -325,26 +325,26 @@
 
 <!-- fx:v2 -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700&family=Roboto+Mono:wght@400;600&display=swap" id="fx-fonts">
-<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="fx-world.css">
+<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="fx-world.css"><link rel="stylesheet" href="fx-live.css">
 <style>:root { --fx-2: #06b6d4; --fx-3: #f59e0b; }</style>
 <!-- /fx:v2 -->
 <!-- og -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Umer Hashmi · projects">
-<meta property="og:title" content="forecast — Interactive Time Series Forecasting Demo">
-<meta property="og:description" content="Holt-Winters, Holt, SES and baselines run live in the browser on sample monthly sales, with confidence bands and honest MASE against seasonal naive.">
+<meta property="og:title" content="Time Series Forecasting: next year, tested on the last one">
+<meta property="og:description" content="See what comes next for a monthly or daily series, then send the forecast back in time to check it would have been right. Use the samples, make a series up, or bring your own file.">
 <meta property="og:url" content="https://umer-78.github.io/timeseries-forecasting/">
 <meta property="og:image" content="https://umer-78.github.io/timeseries-forecasting/og.jpg">
-<meta property="og:image:alt" content="forecast — Interactive Time Series Forecasting Demo: the live demo">
+<meta property="og:image:alt" content="Time Series Forecasting: next year, tested on the last one">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /og -->
 <style id="fx-look">:root[data-look] { --font: 'Lexend', system-ui, -apple-system, "Segoe UI", sans-serif; --fx-display: 'Lexend', system-ui, sans-serif; --mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --fx-display-weight: 700; --fx-tracking: -0.03em; --fx-title-case: none; --fx-radius: 8px; --fx-hero-radius: 18px; --fx-control-radius: 6px; --accent: #127ea5; --accent-hover: #116b8d; --accent-soft: #e3f5ff; --accent-glow: rgb(18 126 165 / 0.16); --on-accent: #ffffff; --fx-2: #c86905; --fx-3: #9e8afa; --bg: #f2fbff; --bg-elevated: #fcfeff; --surface: #fdfeff; --surface-2: #eaf5fb; --surface-3: #e1edf4; --border: #d3e1e8; --border-strong: #b8c7cf; --line: #d3e1e8; }
 @media (prefers-color-scheme: dark) { :root[data-look]:not([data-theme="light"]) { --accent: #01aadf; --accent-hover: #0dbef9; --accent-soft: rgb(1 170 223 / 0.14); --accent-glow: rgb(1 170 223 / 0.2); --on-accent: #03141c; --fx-2: #f49851; --fx-3: #bcb3fc; --bg: #051117; --bg-elevated: #0b181e; --surface: #0d1c22; --surface-2: #15242b; --surface-3: #1f2e35; --border: #263239; --border-strong: #38454b; --line: #263239; } }
 :root[data-look][data-theme="dark"] { --accent: #01aadf; --accent-hover: #0dbef9; --accent-soft: rgb(1 170 223 / 0.14); --accent-glow: rgb(1 170 223 / 0.2); --on-accent: #03141c; --fx-2: #f49851; --fx-3: #bcb3fc; --bg: #051117; --bg-elevated: #0b181e; --surface: #0d1c22; --surface-2: #15242b; --surface-3: #1f2e35; --border: #263239; --border-strong: #38454b; --line: #263239; }</style>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js" data-fx>
-<link rel="modulepreload" href="fx3d.js" data-fx>
+<link rel="modulepreload" href="vendor/motion.js">
 <link rel="canonical" href="https://umer-78.github.io/timeseries-forecasting/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "forecast — Interactive Time Series Forecasting Demo", "url": "https://umer-78.github.io/timeseries-forecasting/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "Holt-Winters, Holt, SES and baselines run live in the browser on sample monthly sales, with confidence bands and honest MASE against seasonal naive.", "image": "https://umer-78.github.io/timeseries-forecasting/og.jpg", "sameAs": "https://github.com/umer-78/timeseries-forecasting"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Time Series Forecasting: next year, tested on the last one", "url": "https://umer-78.github.io/timeseries-forecasting/", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Umer Hashmi", "url": "https://umer-78.github.io/"}, "description": "See what comes next for a monthly or daily series, then send the forecast back in time to check it would have been right. Use the samples, make a series up, or bring your own file.", "image": "https://umer-78.github.io/timeseries-forecasting/og.jpg", "sameAs": "https://github.com/umer-78/timeseries-forecasting"}</script>
+<link rel="stylesheet" href="viz.css"><link rel="stylesheet" href="app.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -357,973 +357,93 @@
     <a class="site-crumb" href="https://umer-78.github.io/">← All projects</a>
     <header class="top">
       <span class="fx-eyebrow">Data &amp; analytics · Python</span>
-      <div class="brand">
-        <div class="icon">~</div>
-        <div>
-          <h1>forecast</h1>
-          <p class="sub">Time series forecasting with no dependencies — baselines first, exponential smoothing on top, and a MASE that tells you when you have not beaten “last January”.</p>
-        </div>
-      </div>
+      <div class="brand"><div>
+          <h1>Next year, tested on the last one</h1>
+          <p class="sub lede">Any chart can carry on to the right. The question is whether you’d have believed it a year ago. So this one goes back, forecasts what it couldn’t have known, and counts how far off it was.</p>
+      </div></div>
       <div class="actions">
-        <a class="btn" href="https://github.com/umer-78/timeseries-forecasting">GitHub</a>
+        <a class="btn primary" href="#next">See what’s next</a>
+        <a class="btn" href="https://github.com/umer-78/timeseries-forecasting">See the code</a>
       </div>
-      <div class="fx-tags"><div><span>python</span><span>time-series</span><span>forecasting</span><span>holt-winters</span><span>backtesting</span></div></div>
+      <div class="fx-live">
+        <div class="fx-live-stats"><div><b id="hNow">…</b><span>standing in</span></div><div><b id="hMiss">…</b><span>off, forecasting six months</span></div><div><b id="hBase">…</b><span>off, repeating last year</span></div></div>
+        <div class="fx-live-acts" id="hActs"></div>
+        <p class="fx-live-note">Six years of monthly sales, wound so each turn is a year. Orange months are a forecast. They turn blue when the real figure arrives.</p>
+      </div>
     </header>
 
-    <section class="card" aria-labelledby="fc-h">
-      <h2 id="fc-h"><span class="section-num">01</span> Forecast monthly sales</h2>
-      <p class="muted" style="margin-top:0">6 years of monthly revenue (72 points, season length 12) embedded from <code class="mono">data/monthly-sales.csv</code>. Hold out the last points as a test window, pick a model, and see the forecast with 80% / 95% residual bands.</p>
-      <div class="row" style="margin-bottom:10px">
-        <div>
-          <label for="model">Model</label>
-          <select id="model">
-            <option value="holt-winters" selected>holt-winters</option>
-            <option value="seasonal-naive">seasonal naive</option>
-            <option value="holt">holt</option>
-            <option value="holt-damped">holt (damped)</option>
-            <option value="ses">ses</option>
-            <option value="drift">drift</option>
-            <option value="naive">naive</option>
-            <option value="mean">mean</option>
-          </select>
-        </div>
-        <div>
-          <label for="holdout">Hold-out points <span class="mono" id="holdVal">12</span></label>
-          <input id="holdout" type="range" min="6" max="24" step="6" value="12">
-        </div>
-        <div>
-          <label for="horizon">Forecast horizon <span class="mono" id="horVal">12</span></label>
-          <input id="horizon" type="range" min="3" max="24" step="3" value="12">
-        </div>
-        <button class="primary" id="runBtn">Forecast</button>
+    <section class="card" id="next" aria-labelledby="next-h" data-fx-noreset>
+      <h2 id="next-h">What comes next?</h2>
+      <p class="lead">Pick a series and how far to look. The page tries every model setting on the past and keeps the one that would have been closest.</p>
+      <div class="drop" id="drop"><div class="seg" id="sources" role="group" aria-label="Series to forecast"></div><label class="btn" for="pick">Your own file</label><input id="pick" type="file" accept=".csv,.txt,.tsv,text/csv"><span id="colBox" hidden><label for="col">Forecast</label><select id="col"></select></span></div>
+      <p class="problem" id="problem" role="alert" hidden></p>
+      <p class="fine" id="about"></p>
+      <div class="maker" id="maker" hidden>
+        <div class="field"><label for="mGrow">Growth a year <output id="mGrowV"></output></label><input id="mGrow" type="range" min="-20" max="40" value="8"></div>
+        <div class="field"><label for="mSwing">Seasonal swing <output id="mSwingV"></output></label><input id="mSwing" type="range" min="0" max="50" value="20"></div>
+        <div class="field"><label for="mNoise">Noise <output id="mNoiseV"></output></label><input id="mNoise" type="range" min="0" max="40" value="5"></div>
+        <button type="button" id="mAgain">Shuffle the noise</button>
       </div>
-      <div class="row" id="hwRow" style="margin-bottom:12px">
-        <div>
-          <label for="alpha">α (level) <span class="mono" id="aVal">0.30</span></label>
-          <input id="alpha" type="range" min="0.05" max="0.9" step="0.05" value="0.3">
-        </div>
-        <div>
-          <label for="beta">β (trend) <span class="mono" id="bVal">0.05</span></label>
-          <input id="beta" type="range" min="0.01" max="0.5" step="0.01" value="0.05">
-        </div>
-        <div>
-          <label for="gamma">γ (season) <span class="mono" id="gVal">0.30</span></label>
-          <input id="gamma" type="range" min="0.01" max="0.9" step="0.01" value="0.3">
-        </div>
+      <div class="ahead">
+        <div class="field"><label for="far">Look ahead <output id="farV"></output></label><input id="far" type="range" min="1" max="24" value="12"></div>
+        <p class="big-line" id="nextSays" aria-live="polite"></p>
       </div>
-      <canvas id="chart" width="920" height="360" role="img" aria-label="Historical series with forecast and confidence bands"></canvas>
-      <div class="legend">
-        <span><span class="linekey" style="background:var(--accent)"></span>history (train)</span>
-        <span><span class="linekey" style="background:#f59e0b"></span>hold-out actual</span>
-        <span><span class="linekey" style="background:var(--good)"></span>forecast</span>
-        <span class="muted">shaded = 80% / 95% residual bands</span>
-      </div>
-      <div class="stats" id="stats"></div>
+      <div id="nextChart"></div>
+      <div class="after"><p class="fine" id="how"></p><button type="button" id="save">Save the forecast</button></div>
     </section>
 
-    <section class="card" aria-labelledby="cmp-h">
-      <h2 id="cmp-h"><span class="section-num">02</span> All models on this split</h2>
-      <p class="muted" style="margin-top:0">Same train window, same horizon. MASE is scaled by seasonal naive <em>on the training data</em> — below 1 is a real improvement; 1.0 means you did no better than the baseline.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>model</th><th class="num">MASE</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">sMAPE</th></tr></thead>
-          <tbody id="cmpBody"><tr><td colspan="5" class="muted">Run a forecast to fill this table.</td></tr></tbody>
-        </table>
+    <section class="card" id="past" aria-labelledby="past-h" data-fx-noreset>
+      <h2 id="past-h">Send it back in time</h2>
+      <p class="lead">Stand at any date. A model may look only at what’s left of the line, then it says what comes next. Eight of them take the same test at every stop, and the scores are averaged.</p>
+      <div class="walk">
+        <div class="field wide"><label for="stand"><span id="standIn">Standing in</span> <output id="standV"></output></label><input id="stand" type="range" min="0" max="10" value="0"></div>
+        <button type="button" class="primary" id="walkIt">Walk through time</button>
+        <div class="field"><span class="lab" id="mem-l">Models remember</span><div class="seg" id="memory" role="group" aria-labelledby="mem-l"></div></div>
       </div>
-      <div id="winner" class="muted" style="margin-top:10px"></div>
+      <div id="pastChart"></div>
+      <p class="big-line" id="pastSays" aria-live="polite"></p>
+      <h3 id="leagueTitle">Who was closest, over every stop</h3>
+      <div class="league" id="league"></div>
+      <p class="fine" id="leagueNote"></p>
     </section>
 
-    <section class="card" aria-labelledby="synth-h">
-      <h2 id="synth-h"><span class="section-num">04</span> Synthetic series generator</h2>
-      <p class="muted" style="margin-top:0">Build your own series — trend, seasonal amplitude, noise and seed are yours to set — then forecast it live with any model above. Switch back to the embedded monthly-sales series whenever you like.</p>
-      <div class="row" style="margin-bottom:10px">
+    <section class="card" id="rhythm" aria-labelledby="rhythm-h" data-fx-noreset>
+      <h2 id="rhythm-h">Find its rhythm</h2>
+      <p class="lead">Wind the series round a post, so many steps to a turn. At the right number the peaks stack into ridges. At any other they spiral away.</p>
+      <div class="winder">
+        <div class="stage3d" id="post" aria-label="The series wound round a post. Drag or use the arrow keys to turn it."></div>
         <div>
-          <label for="seriesSource">Series source</label>
-          <select id="seriesSource">
-            <option value="embedded" selected>embedded monthly sales (72 pts)</option>
-            <option value="synthetic">synthetic (generated)</option>
-          </select>
-        </div>
-        <div>
-          <label for="synthSeed">Seed</label>
-          <input id="synthSeed" type="number" value="7" min="1" step="1">
-        </div>
-      </div>
-      <div class="synth-controls" id="synthControls" hidden>
-        <div>
-          <label for="synthTrend">Trend slope <span class="mono" id="trendVal">0.30</span></label>
-          <input id="synthTrend" type="range" min="-1" max="1.5" step="0.05" value="0.3">
-        </div>
-        <div>
-          <label for="synthAmp">Seasonal amplitude <span class="mono" id="ampVal">0.35</span></label>
-          <input id="synthAmp" type="range" min="0" max="0.9" step="0.05" value="0.35">
-        </div>
-        <div>
-          <label for="synthNoise">Noise σ <span class="mono" id="noiseVal">0.08</span></label>
-          <input id="synthNoise" type="range" min="0" max="0.4" step="0.01" value="0.08">
-        </div>
-        <div>
-          <label for="synthPoints">Points <span class="mono" id="ptsVal">72</span></label>
-          <input id="synthPoints" type="range" min="36" max="120" step="12" value="72">
-        </div>
-      </div>
-      <div class="hint" id="synthHint" hidden>Synthetic series active — the charts and metric tables above now score forecasts of <em>your</em> series with the same real model ports.</div>
-    </section>
-
-    <section class="card" aria-labelledby="ov-h">
-      <h2 id="ov-h"><span class="section-num">05</span> Model comparison overlay</h2>
-      <p class="muted" style="margin-top:0">Naive, SES, Holt and Holt-Winters forecast the same hold-out window on the same chart — every line comes from the real recursive updates in <code class="mono">models</code> above, fitted on the current train split.</p>
-      <canvas id="overlay" width="920" height="320" role="img" aria-label="Forecast overlay of four models"></canvas>
-      <div class="legend" id="ovLegend"></div>
-      <div class="table-wrap" style="margin-top:12px">
-        <table>
-          <thead><tr><th>model</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">MAPE</th><th class="num">MASE</th></tr></thead>
-          <tbody id="ovBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="card" aria-labelledby="bt-h">
-      <h2 id="bt-h"><span class="section-num">06</span> Backtest walkthrough — rolling origin</h2>
-      <p class="muted" style="margin-top:0">One split can flatter a model. Step through expanding-window folds: fit on everything before the origin, forecast the next block, score it, then roll the origin forward. The bars below each fold are that fold's MASE for the selected model.</p>
-      <div class="fold-row">
-        <button id="foldPrev">← Prev fold</button>
-        <input id="foldSlider" aria-label="Backtest fold" type="range" min="0" max="2" step="1" value="0">
-        <button id="foldNext">Next fold →</button>
-        <span class="mono" id="foldLabel">fold 1 / 3</span>
-      </div>
-      <canvas id="backtest" width="920" height="300" role="img" aria-label="Backtest fold train and test windows"></canvas>
-      <div class="legend">
-        <span><span class="linekey" style="background:var(--accent)"></span>train window</span>
-        <span><span class="linekey" style="background:#f59e0b"></span>test block (actual)</span>
-        <span><span class="linekey" style="background:var(--good)"></span>forecast on this fold</span>
-      </div>
-      <div class="stats" id="foldStats"></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>fold</th><th class="num">train size</th><th class="num">test size</th><th class="num">MASE</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">MAPE</th></tr></thead>
-          <tbody id="foldBody"></tbody>
-        </table>
-      </div>
-      <div class="hint" id="foldSummary"></div>
-    </section>
-
-    <section class="card" aria-labelledby="diag-h">
-      <h2 id="diag-h"><span class="section-num">07</span> Residual diagnostics</h2>
-      <p class="muted" style="margin-top:0">Residuals are hold-out actual minus forecast for the selected model. Left: autocorrelation-style bars for lags 1–12 — large bars mean the model left structure in the errors. Right: a quick normality hint from skewness and excess kurtosis.</p>
-      <div class="diag-grid">
-        <div>
-          <canvas id="acf" width="440" height="260" role="img" aria-label="Autocorrelation of residuals"></canvas>
-          <div class="legend"><span class="muted">residual ACF, lags 1–12 (|r| &gt; 2/√n flagged)</span></div>
-        </div>
-        <div>
-          <div class="stats" id="diagStats" style="margin-top:0"></div>
-          <div class="hint" id="normalityHint"></div>
+          <div class="field"><label for="turn">Steps to a turn <output id="turnV"></output></label><input id="turn" type="range" min="2" max="24" value="12"></div>
+          <p class="big-line small" id="turnSays" aria-live="polite"></p>
+          <h3>How alike are steps this far apart?</h3>
+          <div class="echoes" id="echoes" role="group" aria-label="Likeness at each distance. Press one to wind it."></div>
+          <button type="button" id="useTurn" hidden></button>
         </div>
       </div>
     </section>
 
-    <section class="card" aria-labelledby="why-h">
-      <h2 id="why-h"><span class="section-num">03</span> Four things this gets right</h2>
-      <ul class="muted" style="margin:0; padding-left:1.2em; line-height:1.7">
-        <li><strong>MASE is scaled by the training window</strong>, not the test window — otherwise a hard test period makes every model look good.</li>
-        <li><strong>Evaluation can be rolling origin</strong> rather than one arbitrary split (the package implements full backtesting).</li>
-        <li><strong>Parameters are tuned at the horizon you forecast</strong>, not one step ahead.</li>
-        <li><strong>Holt-Winters renormalises seasonal factors</strong> each season so they do not compete with the level — the slider above does the same.</li>
-      </ul>
+    <section class="card" id="parts" aria-labelledby="parts-h" data-fx-noreset>
+      <h2 id="parts-h">Three simple parts</h2>
+      <p class="lead" id="partsLead"></p>
+      <div class="splitter">
+        <div class="settings" id="dials"></div>
+        <div class="layers" id="layers"></div>
+      </div>
+      <p class="big-line" id="partsSay" aria-live="polite"></p>
     </section>
 
-    <footer>50 tests · Python 3.10–3.12 · no runtime dependencies · Built by <a href="https://github.com/umer-78">Umer Hashmi</a></footer>
+    <section class="card" id="tune" aria-labelledby="tune-h" data-fx-noreset>
+      <h2 id="tune-h">The best in rehearsal, on the night</h2>
+      <p class="lead" id="tuneLead"></p>
+      <div class="field"><span class="lab" id="goal-l">Pick the settings that are best at forecasting</span><div class="seg" id="goal" role="group" aria-labelledby="goal-l"></div></div>
+      <div id="cloud"></div>
+      <p class="big-line" id="tuneSays" aria-live="polite"></p>
+    </section>
+
+    <footer>The forecasts, scores and searches match <a href="https://github.com/umer-78/timeseries-forecasting">the Python package</a>, number for number. The sales and visits are generated, so they belong to no real business. Built by <a href="https://github.com/umer-78">Umer Hashmi</a>.</footer>
   </div>
-
-  <script>
-    // 72 monthly revenue points from data/monthly-sales.csv
-    const EMBEDDED = [40933,36543,40629,42187,47214,44957,44541,43343,49250,51412,55194,63838,45907,43933,50494,50402,53906,54172,50106,51216,53388,54909,60729,71927,47358,47848,56826,58055,60861,59742,57193,57530,60516,62978,67706,81314,57279,54827,60569,63433,65972,63709,63487,62591,66892,69300,72889,88564,63393,58811,68120,72411,73909,72244,67950,70205,74154,82319,78955,96350,68902,65160,72316,80167,76250,78784,74220,72848,77520,82516,89613,103579];
-    let SERIES = EMBEDDED;
-    const SEASON = 12;
-
-    // === Models (ports src/forecast/models.py) ===
-    const models = {
-      naive: { name: "naive", fit(s) { this.last = s[s.length - 1]; return this; }, predict(h) { return Array(h).fill(this.last); } },
-      "seasonal-naive": {
-        name: "seasonal naive",
-        fit(s) { this.season = s.slice(-SEASON); return this; },
-        predict(h) { return Array.from({ length: h }, (_, i) => this.season[i % SEASON]); },
-      },
-      mean: { name: "mean", fit(s) { this.m = s.reduce((a, b) => a + b, 0) / s.length; return this; }, predict(h) { return Array(h).fill(this.m); } },
-      drift: {
-        name: "drift",
-        fit(s) { this.last = s[s.length - 1]; this.slope = (s[s.length - 1] - s[0]) / (s.length - 1); return this; },
-        predict(h) { return Array.from({ length: h }, (_, i) => this.last + this.slope * (i + 1)); },
-      },
-      ses: {
-        name: "ses",
-        fit(s, a = 0.3) { this.a = a; let level = s[0]; for (const v of s.slice(1)) level = a * v + (1 - a) * level; this.level = level; return this; },
-        predict(h) { return Array(h).fill(this.level); },
-      },
-      holt: {
-        name: "holt",
-        fit(s, a = 0.3, b = 0.1, damped = 1) {
-          this.a = a; this.b = b; this.d = damped;
-          let level = s[0], trend = s[1] - s[0];
-          for (const v of s.slice(1)) {
-            const prev = level;
-            level = a * v + (1 - a) * (level + damped * trend);
-            trend = b * (level - prev) + (1 - b) * damped * trend;
-          }
-          this.level = level; this.trend = trend; return this;
-        },
-        predict(h) {
-          return Array.from({ length: h }, (_, i) => {
-            const hh = i + 1;
-            const factor = this.d < 1 ? Array.from({ length: hh }, (_, k) => Math.pow(this.d, k + 1)).reduce((a, c) => a + c, 0) : hh;
-            return this.level + factor * this.trend;
-          });
-        },
-      },
-      "holt-damped": null, // filled below
-      "holt-winters": {
-        name: "holt-winters",
-        fit(s, a = 0.3, b = 0.05, g = 0.3) {
-          const m = SEASON;
-          this.a = a; this.b = b; this.g = g;
-          const periods = Math.floor(s.length / m);
-          const averages = Array.from({ length: periods }, (_, p) => s.slice(p * m, (p + 1) * m).reduce((x, y) => x + y, 0) / m);
-          let season = Array.from({ length: m }, (_, i) => {
-            let sum = 0; for (let p = 0; p < periods; p++) sum += s[p * m + i] - averages[p];
-            return sum / periods;
-          });
-          const offset0 = season.reduce((x, y) => x + y, 0) / m;
-          season = season.map((v) => v - offset0);
-          let level = averages[0];
-          let trend = (averages[periods - 1] - averages[0]) / Math.max(periods - 1, 1) / m;
-          for (let i = 0; i < s.length; i++) {
-            const index = i % m; const prev = level;
-            level = a * (s[i] - season[index]) + (1 - a) * (level + trend);
-            trend = b * (level - prev) + (1 - b) * trend;
-            season[index] = g * (s[i] - level) + (1 - g) * season[index];
-            if (index === m - 1) {
-              const drift = season.reduce((x, y) => x + y, 0) / m;
-              if (drift) { season = season.map((v) => v - drift); level += drift; }
-            }
-          }
-          this.level = level; this.trend = trend; this.season = season; this.offset = s.length % m;
-          return this;
-        },
-        predict(h) {
-          return Array.from({ length: h }, (_, i) =>
-            this.level + (i + 1) * this.trend + this.season[(this.offset + i) % SEASON]
-          );
-        },
-      },
-    };
-    models["holt-damped"] = {
-      name: "holt (damped)",
-      fit(s, a = 0.4, b = 0.1) { return models.holt.fit.call(this, s, a, b, 0.9); },
-      predict(h) { return models.holt.predict.call(this, h); },
-    };
-
-    // === Metrics (ports src/forecast/metrics.py) ===
-    const mae = (a, p) => a.reduce((s, v, i) => s + Math.abs(v - p[i]), 0) / a.length;
-    const rmse = (a, p) => Math.sqrt(a.reduce((s, v, i) => s + (v - p[i]) ** 2, 0) / a.length);
-    function smape(a, p) {
-      let total = 0;
-      for (let i = 0; i < a.length; i++) {
-        const d = (Math.abs(a[i]) + Math.abs(p[i])) / 2;
-        total += d === 0 ? 0 : Math.abs(a[i] - p[i]) / d;
-      }
-      return (total / a.length) * 100;
-    }
-    function mase(a, p, train, season = 1) {
-      let sum = 0, n = 0;
-      for (let i = season; i < train.length; i++) { sum += Math.abs(train[i] - train[i - season]); n++; }
-      const scale = sum / n;
-      return mae(a, p) / scale;
-    }
-    function mape(a, p) {
-      let total = 0, n = 0;
-      for (let i = 0; i < a.length; i++) {
-        if (Math.abs(a[i]) < 1e-9) continue;
-        total += Math.abs((a[i] - p[i]) / a[i]); n++;
-      }
-      return n ? (total / n) * 100 : NaN;
-    }
-
-    function mulberry32(a) {
-      return function () {
-        let t = (a += 0x6d2b79f5);
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-    function gauss(rng) {
-      let u = 0, v = 0;
-      while (u === 0) u = rng();
-      while (v === 0) v = rng();
-      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-    }
-    function syntheticSeries(seed, trend, amp, noise, n) {
-      const rng = mulberry32(seed >>> 0);
-      const base = 50000;
-      const out = [];
-      for (let i = 0; i < n; i++) {
-        const seasonal = amp * Math.sin((2 * Math.PI * i) / SEASON) + amp * 0.4 * Math.cos((4 * Math.PI * i) / SEASON);
-        const t = 1 + (trend * i) / n;
-        const v = base * t * (1 + seasonal) * (1 + gauss(rng) * noise);
-        out.push(Math.max(v, 100));
-      }
-      return out;
-    }
-
-    function acf(residuals, maxLag) {
-      const n = residuals.length;
-      const mean = residuals.reduce((a, b) => a + b, 0) / n;
-      let denom = 0;
-      for (const r of residuals) denom += (r - mean) ** 2;
-      const out = [];
-      for (let lag = 1; lag <= maxLag; lag++) {
-        let num = 0;
-        for (let i = lag; i < n; i++) num += (residuals[i] - mean) * (residuals[i - lag] - mean);
-        out.push(denom ? num / denom : 0);
-      }
-      return out;
-    }
-    function residMoments(residuals) {
-      const n = residuals.length;
-      const mean = residuals.reduce((a, b) => a + b, 0) / n;
-      const m2 = residuals.reduce((a, r) => a + (r - mean) ** 2, 0) / n;
-      const sd = Math.sqrt(m2);
-      const m3 = residuals.reduce((a, r) => a + (r - mean) ** 3, 0) / n;
-      const m4 = residuals.reduce((a, r) => a + (r - mean) ** 4, 0) / n;
-      const skew = sd ? m3 / Math.pow(sd, 3) : 0;
-      const exKurt = m2 ? m4 / (m2 * m2) - 3 : 0;
-      return { mean, sd, skew, exKurt, n };
-    }
-
-    function fitModel(key, train, alpha, beta, gamma) {
-      const m = Object.create(models[key]);
-      // copy own props from template
-      Object.assign(m, models[key]);
-      if (key === "ses") m.fit(train, alpha);
-      else if (key === "holt") m.fit(train, alpha, beta, 1);
-      else if (key === "holt-damped") m.fit(train, alpha, beta);
-      else if (key === "holt-winters") m.fit(train, alpha, beta, gamma);
-      else m.fit(train);
-      return m;
-    }
-
-    // === UI ===
-    let coneT = 1, coneRaf = 0;
-    function animateCone() {
-      cancelAnimationFrame(coneRaf);
-      const start = performance.now();
-      function frame(now) {
-        const t = Math.min((now - start) / 650, 1);
-        coneT = 1 - Math.pow(1 - t, 3);
-        render(false);
-        if (t < 1) coneRaf = requestAnimationFrame(frame);
-        else { coneT = 1; }
-      }
-      coneRaf = requestAnimationFrame(frame);
-    }
-    const chart = document.getElementById("chart");
-    const ctx = chart.getContext("2d");
-    const hwKeys = new Set(["holt-winters", "holt", "holt-damped", "ses"]);
-
-    function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
-
-    function render(animate = true) {
-      const key = document.getElementById("model").value;
-      const hold = Number(document.getElementById("holdout").value);
-      const horizon = Number(document.getElementById("horizon").value);
-      const alpha = Number(document.getElementById("alpha").value);
-      const beta = Number(document.getElementById("beta").value);
-      const gamma = Number(document.getElementById("gamma").value);
-      document.getElementById("holdVal").textContent = hold;
-      document.getElementById("horVal").textContent = horizon;
-      document.getElementById("aVal").textContent = alpha.toFixed(2);
-      document.getElementById("bVal").textContent = beta.toFixed(2);
-      document.getElementById("gVal").textContent = gamma.toFixed(2);
-      document.getElementById("hwRow").classList.toggle("hw-only", !hwKeys.has(key));
-
-      const train = SERIES.slice(0, SERIES.length - hold);
-      const test = SERIES.slice(SERIES.length - hold);
-      // forecast beyond train for `horizon`, but score against available hold-out
-      const model = fitModel(key, train, alpha, beta, gamma);
-      const fcFull = model.predict(Math.max(horizon, hold));
-      const scoreFc = fcFull.slice(0, hold);
-
-      const scores = {
-        mase: mase(test, scoreFc, train, SEASON),
-        mae: mae(test, scoreFc),
-        rmse: rmse(test, scoreFc),
-        smape: smape(test, scoreFc),
-        mape: mape(test, scoreFc),
-      };
-
-      // residual bands from one-step-ish residual std on train (in-sample refit residuals)
-      const fitted = (() => {
-        // quick in-sample fit for residual scale: compare model one-step via seasonal-naive style
-        // use std of train differences as a pragmatic scale
-        let s = 0; for (let i = SEASON; i < train.length; i++) s += (train[i] - train[i - SEASON]) ** 2;
-        return Math.sqrt(s / (train.length - SEASON));
-      })();
-      const bands = fcFull.map((_, i) => {
-        const grow = Math.sqrt((i + 1) / SEASON);
-        return { lo80: 1.28 * scaled(i), hi80: 1.28 * scaled(i), lo95: 1.96 * scaled(i), hi95: 1.96 * scaled(i) };
-        function scaled(k) { return fitted * Math.sqrt(1 + k * 0.15); }
-      });
-
-      // --- draw ---
-      const dpr = window.devicePixelRatio || 1;
-      const w = chart.clientWidth || 920, h = 360;
-      chart.width = w * dpr; chart.height = h * dpr; chart.style.height = h + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-
-      const allActual = SERIES.concat(Array(horizon).fill(NaN));
-      const fcLine = Array(SERIES.length - hold).fill(NaN).concat(fcFull.slice(0, horizon));
-      const pad = { l: 56, r: 14, t: 16, b: 30 };
-      const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
-      const n = SERIES.length + horizon;
-      const finite = SERIES.concat(fcFull.slice(0, horizon).map((v, i) => v + bands[i].hi95)).filter((v) => Number.isFinite(v));
-      const min = Math.min(...SERIES, ...fcFull.slice(0, horizon).map((v, i) => v - bands[i].lo95)) * 0.97;
-      const max = Math.max(...SERIES, ...fcFull.slice(0, horizon).map((v, i) => v + bands[i].hi95)) * 1.02;
-      const X = (i) => pad.l + (i / (n - 1)) * iw;
-      const Y = (v) => pad.t + (1 - (v - min) / (max - min || 1)) * ih;
-
-      const muted = css("--muted"), border = css("--border"), accent = css("--accent");
-      const good = css("--good"), bad = css("--bad");
-
-      // grid + y labels
-      ctx.strokeStyle = border; ctx.fillStyle = muted; ctx.font = "11px ui-monospace, monospace"; ctx.lineWidth = 1;
-      for (let g = 0; g <= 4; g++) {
-        const v = min + ((max - min) * g) / 4;
-        const yy = Y(v);
-        ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(w - pad.r, yy); ctx.stroke();
-        ctx.textAlign = "right"; ctx.fillText(Math.round(v).toLocaleString(), pad.l - 6, yy + 3);
-      }
-
-      // hold-out divider
-      const divX = X(SERIES.length - hold - 0.5);
-      ctx.strokeStyle = css("--muted"); ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(divX, pad.t); ctx.lineTo(divX, h - pad.b); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = muted; ctx.textAlign = "left"; ctx.fillText("train | hold-out", divX + 6, pad.t + 12);
-
-      // 95% band
-      const start = SERIES.length - hold;
-      ctx.fillStyle = "rgba(37,99,235,0.10)";
-      ctx.beginPath();
-      for (let i = 0; i < horizon; i++) { const yv = Y(fcFull[i] + bands[i].hi95 * coneT); i === 0 ? ctx.moveTo(X(start + i), yv) : ctx.lineTo(X(start + i), yv); }
-      for (let i = horizon - 1; i >= 0; i--) ctx.lineTo(X(start + i), Y(fcFull[i] - bands[i].lo95 * coneT));
-      ctx.closePath(); ctx.fill();
-
-      // 80% band
-      ctx.fillStyle = "rgba(37,99,235,0.18)";
-      ctx.beginPath();
-      for (let i = 0; i < horizon; i++) { const yv = Y(fcFull[i] + bands[i].hi80 * coneT); i === 0 ? ctx.moveTo(X(start + i), yv) : ctx.lineTo(X(start + i), yv); }
-      for (let i = horizon - 1; i >= 0; i--) ctx.lineTo(X(start + i), Y(fcFull[i] - bands[i].lo80 * coneT));
-      ctx.closePath(); ctx.fill();
-
-      // train line
-      ctx.strokeStyle = accent; ctx.lineWidth = 2; ctx.beginPath();
-      train.forEach((v, i) => (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v))));
-      ctx.stroke();
-
-      // hold-out actual
-      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2; ctx.beginPath();
-      test.forEach((v, i) => { const xx = X(train.length + i); i === 0 ? ctx.moveTo(xx, Y(v)) : ctx.lineTo(xx, Y(v)); });
-      ctx.stroke();
-
-      // forecast
-      ctx.strokeStyle = good; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.beginPath();
-      // connect from last train point
-      ctx.moveTo(X(train.length - 1), Y(train[train.length - 1]));
-      fcFull.slice(0, horizon).forEach((v, i) => ctx.lineTo(X(start + i), Y(v)));
-      ctx.stroke(); ctx.setLineDash([]);
-
-      // x labels
-      ctx.fillStyle = muted; ctx.textAlign = "left";
-      ctx.fillText("Jan 2020", pad.l, h - 8);
-      ctx.textAlign = "right"; ctx.fillText("+" + horizon + " mo", w - pad.r, h - 8);
-
-      // stats
-      document.getElementById("stats").innerHTML = `
-        <div class="stat"><div class="k">MASE</div><div class="v ${scores.mase < 1 ? "good" : ""}">${scores.mase.toFixed(3)}</div></div>
-        <div class="stat"><div class="k">MAE</div><div class="v">${Math.round(scores.mae).toLocaleString()}</div></div>
-        <div class="stat"><div class="k">RMSE</div><div class="v">${Math.round(scores.rmse).toLocaleString()}</div></div>
-        <div class="stat"><div class="k">sMAPE</div><div class="v">${scores.smape.toFixed(1)}%</div></div>
-        <div class="stat"><div class="k">MAPE</div><div class="v">${Number.isFinite(scores.mape) ? scores.mape.toFixed(1) + "%" : "—"}</div></div>
-        <div class="stat"><div class="k">train pts</div><div class="v">${train.length}</div></div>
-      `;
-
-      // comparison table
-      const keys = ["holt-winters", "seasonal-naive", "ses", "holt-damped", "holt", "naive", "drift", "mean"];
-      const rows = keys.map((k) => {
-        const m = fitModel(k, train, alpha, beta, gamma);
-        const f = m.predict(hold);
-        return { k: m.name, mase: mase(test, f, train, SEASON), mae: mae(test, f), rmse: rmse(test, f), smape: smape(test, f) };
-      }).sort((a, b) => a.mase - b.mase);
-
-      document.getElementById("cmpBody").innerHTML = rows.map((r) => `
-        <tr${r.k === models[key].name ? ' style="background:color-mix(in srgb, var(--accent) 8%, transparent)"' : ""}>
-          <td class="mono">${r.k}</td>
-          <td class="num">${r.mase.toFixed(3)}</td>
-          <td class="num">${Math.round(r.mae).toLocaleString()}</td>
-          <td class="num">${Math.round(r.rmse).toLocaleString()}</td>
-          <td class="num">${r.smape.toFixed(1)}%</td>
-        </tr>`).join("");
-
-      const sn = rows.find((r) => r.k === "seasonal naive");
-      const best = rows[0];
-      const winner = document.getElementById("winner");
-      if (best.mase < 1) {
-        winner.innerHTML = `<span style="color:var(--good);font-weight:600">${best.k}</span> beats seasonal naive (MASE ${best.mase.toFixed(3)} &lt; 1.0) on this ${hold}-point hold-out.`;
-      } else {
-        winner.innerHTML = `<span style="color:var(--bad);font-weight:600">No model beats seasonal naive</span> here (best MASE ${best.mase.toFixed(3)}). On data whose main structure is the seasonal shape, that is the honest answer — the baseline stays in the table for exactly this reason.`;
-      }
-
-      renderOverlay(train, test, alpha, beta, gamma);
-      renderBacktest(key, alpha, beta, gamma);
-      renderDiagnostics(test, scoreFc);
-      if (animate) animateCone();
-    }
-
-    function renderOverlay(train, test, alpha, beta, gamma) {
-      const hold = test.length;
-      const ov = document.getElementById("overlay");
-      const octx = ov.getContext("2d");
-      const dpr = window.devicePixelRatio || 1;
-      const w = ov.clientWidth || 920, h = 320;
-      ov.width = w * dpr; ov.height = h * dpr; ov.style.height = h + "px";
-      octx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      octx.clearRect(0, 0, w, h);
-
-      const keys = ["naive", "ses", "holt", "holt-winters"];
-      const colors = { naive: "#6b7280", ses: "#f59e0b", holt: "#8b5cf6", "holt-winters": "#059669" };
-      const fcs = keys.map((k) => {
-        const m = fitModel(k, train, alpha, beta, gamma);
-        return { k, name: m.name, fc: m.predict(hold) };
-      });
-
-      const pad = { l: 56, r: 14, t: 16, b: 30 };
-      const nTotal = SERIES.length;
-      const allVals = SERIES.concat(...fcs.map((f) => f.fc), ...test);
-      const min = Math.min(...allVals) * 0.97, max = Math.max(...allVals) * 1.02;
-      const X = (i) => pad.l + (i / (nTotal - 1)) * (w - pad.l - pad.r);
-      const Y = (v) => pad.t + (1 - (v - min) / (max - min || 1)) * (h - pad.t - pad.b);
-      const muted = css("--muted"), border = css("--border"), accent = css("--accent");
-
-      octx.strokeStyle = border; octx.fillStyle = muted; octx.font = "11px ui-monospace, monospace";
-      for (let g = 0; g <= 4; g++) {
-        const v = min + ((max - min) * g) / 4;
-        const yy = Y(v);
-        octx.beginPath(); octx.moveTo(pad.l, yy); octx.lineTo(w - pad.r, yy); octx.stroke();
-        octx.textAlign = "right"; octx.fillText(Math.round(v).toLocaleString(), pad.l - 6, yy + 3);
-      }
-
-      // history
-      octx.strokeStyle = accent; octx.lineWidth = 1.6; octx.globalAlpha = 0.7;
-      octx.beginPath();
-      train.forEach((v, i) => (i ? octx.lineTo(X(i), Y(v)) : octx.moveTo(X(i), Y(v))));
-      octx.stroke(); octx.globalAlpha = 1;
-
-      // actual hold-out
-      octx.strokeStyle = "#f59e0b"; octx.lineWidth = 2;
-      octx.beginPath();
-      test.forEach((v, i) => { const xx = X(train.length + i); i === 0 ? octx.moveTo(xx, Y(v)) : octx.lineTo(xx, Y(v)); });
-      octx.stroke();
-
-      // divider
-      const divX = X(train.length - 0.5);
-      octx.strokeStyle = muted; octx.setLineDash([4, 4]);
-      octx.beginPath(); octx.moveTo(divX, pad.t); octx.lineTo(divX, h - pad.b); octx.stroke(); octx.setLineDash([]);
-
-      // forecasts
-      fcs.forEach(({ k, fc }) => {
-        octx.strokeStyle = colors[k]; octx.lineWidth = 2; octx.setLineDash([5, 4]);
-        octx.beginPath();
-        octx.moveTo(X(train.length - 1), Y(train[train.length - 1]));
-        fc.forEach((v, i) => octx.lineTo(X(train.length + i), Y(v)));
-        octx.stroke(); octx.setLineDash([]);
-      });
-
-      octx.fillStyle = muted; octx.textAlign = "left";
-      octx.fillText("history", pad.l, h - 8);
-      octx.textAlign = "right"; octx.fillText("hold-out + forecasts", w - pad.r, h - 8);
-
-      document.getElementById("ovLegend").innerHTML =
-        `<span><span class="linekey" style="background:${accent}"></span>history</span>` +
-        `<span><span class="linekey" style="background:#f59e0b"></span>actual hold-out</span>` +
-        fcs.map(({ k, name }) => `<span><span class="linekey" style="background:${colors[k]}"></span>${name}</span>`).join("");
-
-      document.getElementById("ovBody").innerHTML = fcs.map(({ k, name, fc }) => {
-        const m = mase(test, fc, train, SEASON);
-        return `<tr>
-          <td class="mono">${name}</td>
-          <td class="num">${Math.round(mae(test, fc)).toLocaleString()}</td>
-          <td class="num">${Math.round(rmse(test, fc)).toLocaleString()}</td>
-          <td class="num">${mape(test, fc).toFixed(1)}%</td>
-          <td class="num">${m.toFixed(3)}</td>
-        </tr>`;
-      }).join("");
-    }
-
-    let currentFold = 0;
-    function backtestFolds(series) {
-      const testLen = Math.min(SEASON, Math.floor(series.length / 4));
-      const folds = [];
-      const minTrain = Math.floor(series.length / 2 / SEASON) * SEASON;
-      for (let origin = minTrain; origin + testLen <= series.length; origin += SEASON) {
-        folds.push({ origin, train: series.slice(0, origin), test: series.slice(origin, origin + testLen) });
-      }
-      return folds.slice(0, 6);
-    }
-
-    function renderBacktest(key, alpha, beta, gamma) {
-      const folds = backtestFolds(SERIES);
-      if (!folds.length) return;
-      if (currentFold >= folds.length) currentFold = folds.length - 1;
-      const slider = document.getElementById("foldSlider");
-      slider.max = String(folds.length - 1);
-      slider.value = String(currentFold);
-      document.getElementById("foldLabel").textContent = `fold ${currentFold + 1} / ${folds.length}`;
-
-      const results = folds.map((f) => {
-        const m = fitModel(key, f.train, alpha, beta, gamma);
-        const fc = m.predict(f.test.length);
-        return {
-          ...f, fc,
-          mase: mase(f.test, fc, f.train, SEASON),
-          mae: mae(f.test, fc),
-          rmse: rmse(f.test, fc),
-          mape: mape(f.test, fc),
-        };
-      });
-
-      const bt = document.getElementById("backtest");
-      const bctx = bt.getContext("2d");
-      const dpr = window.devicePixelRatio || 1;
-      const w = bt.clientWidth || 920, h = 300;
-      bt.width = w * dpr; bt.height = h * dpr; bt.style.height = h + "px";
-      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      bctx.clearRect(0, 0, w, h);
-
-      const cur = results[currentFold];
-      const pad = { l: 56, r: 14, t: 16, b: 30 };
-      const n = SERIES.length;
-      const lo = Math.min(...SERIES, ...cur.fc) * 0.97;
-      const hi = Math.max(...SERIES, ...cur.fc) * 1.02;
-      const X = (i) => pad.l + (i / (n - 1)) * (w - pad.l - pad.r);
-      const Y = (v) => pad.t + (1 - (v - lo) / (hi - lo || 1)) * (h - pad.t - pad.b);
-      const muted = css("--muted"), border = css("--border"), accent = css("--accent");
-
-      bctx.strokeStyle = border; bctx.fillStyle = muted; bctx.font = "11px ui-monospace, monospace";
-      for (let g = 0; g <= 4; g++) {
-        const v = lo + ((hi - lo) * g) / 4;
-        const yy = Y(v);
-        bctx.beginPath(); bctx.moveTo(pad.l, yy); bctx.lineTo(w - pad.r, yy); bctx.stroke();
-        bctx.textAlign = "right"; bctx.fillText(Math.round(v).toLocaleString(), pad.l - 6, yy + 3);
-      }
-
-      // train region shade
-      bctx.fillStyle = "rgba(37,99,235,0.07)";
-      bctx.fillRect(pad.t > 0 ? X(0) : X(0), pad.t, X(cur.origin - 1) - X(0), h - pad.t - pad.b);
-      // test region shade
-      bctx.fillStyle = "rgba(245,158,11,0.12)";
-      bctx.fillRect(X(cur.origin), pad.t, X(cur.origin + cur.test.length - 1) - X(cur.origin), h - pad.t - pad.b);
-
-      // full series greyed outside focus
-      bctx.strokeStyle = css("--muted"); bctx.globalAlpha = 0.35; bctx.lineWidth = 1.4;
-      bctx.beginPath();
-      SERIES.forEach((v, i) => (i ? bctx.lineTo(X(i), Y(v)) : bctx.moveTo(X(i), Y(v))));
-      bctx.stroke(); bctx.globalAlpha = 1;
-
-      // train window solid
-      bctx.strokeStyle = accent; bctx.lineWidth = 2;
-      bctx.beginPath();
-      cur.train.forEach((v, i) => (i ? bctx.lineTo(X(i), Y(v)) : bctx.moveTo(X(i), Y(v))));
-      bctx.stroke();
-
-      // test actual
-      bctx.strokeStyle = "#f59e0b"; bctx.lineWidth = 2.4;
-      bctx.beginPath();
-      cur.test.forEach((v, i) => { const xx = X(cur.origin + i); i === 0 ? bctx.moveTo(xx, Y(v)) : bctx.lineTo(xx, Y(v)); });
-      bctx.stroke();
-
-      // forecast
-      bctx.strokeStyle = css("--good"); bctx.lineWidth = 2; bctx.setLineDash([6, 4]);
-      bctx.beginPath();
-      bctx.moveTo(X(cur.origin - 1), Y(cur.train[cur.train.length - 1]));
-      cur.fc.forEach((v, i) => bctx.lineTo(X(cur.origin + i), Y(v)));
-      bctx.stroke(); bctx.setLineDash([]);
-
-      bctx.fillStyle = muted; bctx.textAlign = "left";
-      bctx.fillText("t=0", pad.l, h - 8);
-      bctx.textAlign = "right"; bctx.fillText("t=" + (n - 1), w - pad.r, h - 8);
-
-      document.getElementById("foldStats").innerHTML = `
-        <div class="stat"><div class="k">MASE</div><div class="v ${cur.mase < 1 ? "good" : ""}">${cur.mase.toFixed(3)}</div></div>
-        <div class="stat"><div class="k">MAE</div><div class="v">${Math.round(cur.mae).toLocaleString()}</div></div>
-        <div class="stat"><div class="k">RMSE</div><div class="v">${Math.round(cur.rmse).toLocaleString()}</div></div>
-        <div class="stat"><div class="k">MAPE</div><div class="v">${cur.mape.toFixed(1)}%</div></div>
-      `;
-
-      document.getElementById("foldBody").innerHTML = results.map((r, i) => `
-        <tr${i === currentFold ? ' style="background:color-mix(in srgb, var(--accent) 8%, transparent)"' : ""}>
-          <td>${i + 1}</td>
-          <td class="num">${r.train.length}</td>
-          <td class="num">${r.test.length}</td>
-          <td class="num">${r.mase.toFixed(3)}</td>
-          <td class="num">${Math.round(r.mae).toLocaleString()}</td>
-          <td class="num">${Math.round(r.rmse).toLocaleString()}</td>
-          <td class="num">${r.mape.toFixed(1)}%</td>
-        </tr>`).join("");
-
-      const meanMase = results.reduce((s, r) => s + r.mase, 0) / results.length;
-      const below = results.filter((r) => r.mase < 1).length;
-      document.getElementById("foldSummary").innerHTML =
-        `<strong>${models[key].name}</strong>: mean MASE <span class="mono">${meanMase.toFixed(3)}</span> across ${results.length} folds — ` +
-        (meanMase < 1
-          ? `beats seasonal naive on average (${below}/${results.length} folds below 1.0).`
-          : `does not beat seasonal naive on average (only ${below}/${results.length} folds below 1.0).`);
-    }
-
-    function renderDiagnostics(test, fc) {
-      const residuals = test.map((v, i) => v - fc[i]);
-      const ac = document.getElementById("acf");
-      const actx = ac.getContext("2d");
-      const dpr = window.devicePixelRatio || 1;
-      const w = ac.clientWidth || 440, h = 260;
-      ac.width = w * dpr; ac.height = h * dpr; ac.style.height = h + "px";
-      actx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      actx.clearRect(0, 0, w, h);
-
-      const muted = css("--muted"), border = css("--border"), accent = css("--accent");
-      const pad = { l: 40, r: 12, t: 14, b: 30 };
-      const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
-
-      if (residuals.length < 6) {
-        actx.fillStyle = muted; actx.font = "13px system-ui"; actx.textAlign = "center";
-        actx.fillText("Hold-out too small for diagnostics — raise hold-out points.", w / 2, h / 2);
-        document.getElementById("diagStats").innerHTML = "";
-        document.getElementById("normalityHint").textContent = "Need at least 6 residuals.";
-        return;
-      }
-
-      const lags = acf(residuals, Math.min(12, residuals.length - 2));
-      const bound = 2 / Math.sqrt(residuals.length);
-      const X = (i) => pad.l + ((i + 0.5) / lags.length) * iw;
-      const Y = (v) => pad.t + ((1 - v) / 2) * ih;
-
-      actx.strokeStyle = border; actx.fillStyle = muted; actx.font = "11px ui-monospace, monospace";
-      [-1, -0.5, 0, 0.5, 1].forEach((v) => {
-        const yy = Y(v);
-        actx.beginPath(); actx.moveTo(pad.l, yy); actx.lineTo(w - pad.r, yy); actx.stroke();
-        actx.textAlign = "right"; actx.fillText(v.toFixed(1), pad.l - 6, yy + 3);
-      });
-      // bound lines
-      actx.strokeStyle = "rgba(220,38,38,0.5)"; actx.setLineDash([4, 4]);
-      actx.beginPath(); actx.moveTo(pad.l, Y(bound)); actx.lineTo(w - pad.r, Y(bound)); actx.stroke();
-      actx.beginPath(); actx.moveTo(pad.l, Y(-bound)); actx.lineTo(w - pad.r, Y(-bound)); actx.stroke();
-      actx.setLineDash([]);
-
-      const barW = Math.max(4, (iw / lags.length) * 0.6);
-      lags.forEach((r, i) => {
-        const yy = Y(Math.max(-1, Math.min(1, r)));
-        const y0 = Y(0);
-        actx.fillStyle = Math.abs(r) > bound ? css("--bad") : accent;
-        actx.globalAlpha = 0.85;
-        actx.fillRect(X(i) - barW / 2, Math.min(yy, y0), barW, Math.abs(y0 - yy));
-        actx.globalAlpha = 1;
-        actx.fillStyle = muted; actx.textAlign = "center";
-        actx.fillText(String(i + 1), X(i), h - 10);
-      });
-
-      const m = residMoments(residuals);
-      const maxAbsLag = Math.max(...lags.map(Math.abs));
-      document.getElementById("diagStats").innerHTML = `
-        <div class="stat"><div class="k">mean resid</div><div class="v">${Math.round(m.mean).toLocaleString()}</div></div>
-        <div class="stat"><div class="k">std</div><div class="v">${Math.round(m.sd).toLocaleString()}</div></div>
-        <div class="stat"><div class="k">skew</div><div class="v">${m.skew.toFixed(2)}</div></div>
-        <div class="stat"><div class="k">ex. kurtosis</div><div class="v">${m.exKurt.toFixed(2)}</div></div>
-        <div class="stat"><div class="k">max |ACF|</div><div class="v ${maxAbsLag > bound * 1.5 ? "bad" : "good"}">${maxAbsLag.toFixed(2)}</div></div>
-      `;
-
-      const roughlyNormal = Math.abs(m.skew) < 0.75 && Math.abs(m.exKurt) < 1.25;
-      const acfClean = maxAbsLag <= bound * 1.5;
-      document.getElementById("normalityHint").innerHTML =
-        `<strong>Normality hint:</strong> ${roughlyNormal
-          ? "skew and excess kurtosis are both modest — the residual distribution is roughly symmetric/light-tailed, which is what parametric intervals assume."
-          : "skew or excess kurtosis is large — residuals are not close to Gaussian here, so the 80/95% bands above are optimistic or pessimistic in the tails."} ` +
-        (acfClean
-          ? "No lag exceeds the 2/√n bound strongly — little autocorrelation left."
-          : "At least one lag exceeds 2/√n — the model left short-range structure in the errors (try Holt-Winters or a richer model).");
-    }
-
-    document.getElementById("foldSlider").addEventListener("input", (e) => {
-      currentFold = Number(e.target.value);
-      render(false);
-    });
-    document.getElementById("foldPrev").addEventListener("click", () => {
-      currentFold = Math.max(0, currentFold - 1); render(false);
-    });
-    document.getElementById("foldNext").addEventListener("click", () => {
-      const folds = backtestFolds(SERIES);
-      currentFold = Math.min(folds.length - 1, currentFold + 1); render(false);
-    });
-
-    function updateSynthLabels() {
-      document.getElementById("trendVal").textContent = Number(document.getElementById("synthTrend").value).toFixed(2);
-      document.getElementById("ampVal").textContent = Number(document.getElementById("synthAmp").value).toFixed(2);
-      document.getElementById("noiseVal").textContent = Number(document.getElementById("synthNoise").value).toFixed(2);
-      document.getElementById("ptsVal").textContent = document.getElementById("synthPoints").value;
-    }
-    function applySeriesSource() {
-      const srcSel = document.getElementById("seriesSource").value;
-      const isSynth = srcSel === "synthetic";
-      document.getElementById("synthControls").hidden = !isSynth;
-      document.getElementById("synthHint").hidden = !isSynth;
-      updateSynthLabels();
-      if (isSynth) {
-        SERIES = syntheticSeries(
-          Number(document.getElementById("synthSeed").value) || 7,
-          Number(document.getElementById("synthTrend").value),
-          Number(document.getElementById("synthAmp").value),
-          Number(document.getElementById("synthNoise").value),
-          Number(document.getElementById("synthPoints").value)
-        );
-      } else {
-        SERIES = EMBEDDED;
-      }
-      currentFold = 0;
-      render();
-    }
-    document.getElementById("seriesSource").addEventListener("change", applySeriesSource);
-    ["synthSeed"].forEach((id) => document.getElementById(id).addEventListener("change", applySeriesSource));
-    ["synthTrend", "synthAmp", "synthNoise", "synthPoints"].forEach((id) =>
-      document.getElementById(id).addEventListener("input", applySeriesSource)
-    );
-
-    document.getElementById("runBtn").addEventListener("click", render);
-    ["model", "holdout", "horizon", "alpha", "beta", "gamma"].forEach((id) =>
-      document.getElementById(id).addEventListener("input", render)
-    );
-    document.getElementById("model").addEventListener("change", render);
-    window.addEventListener("resize", render);
-    render();
-  </script>
-
   </main>
-  <!-- share-link: "Copy link" saves this demo's inputs in the URL (?s=...) so the link reopens with the same result. -->
-  <style>
-    .share-link-row { display: flex; justify-content: flex-end; margin: 10px 0 0; }
-    .share-link-btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: inherit; max-width: 100%; }
-    .share-link-btn svg { width: 16px; height: 16px; flex: none; }
-    .share-link-out { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; max-width: 560px; margin: 0 auto; display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: #111827; color: #f9fafb; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 14px; }
-    .share-link-out input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: #1f2937; color: inherit; }
-    .share-link-out button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: inherit; cursor: pointer; }
-  </style>
-  <script>
-    (() => {
-      const FIELDS = ["model", "holdout", "horizon", "alpha", "beta", "gamma", "seriesSource", "synthSeed", "synthTrend", "synthAmp", "synthNoise", "synthPoints"];
-      const RUN = null; // a button to press after restoring, for pages that do not recompute on input
-      const $ = (id) => document.getElementById(id);
-      const enc = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      const dec = (s) => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))));
-      const value = (f) => (f.type === 'checkbox' ? f.checked : f.value);
-      const DEFAULTS = Object.fromEntries(FIELDS.filter((id) => $(id)).map((id) => [id, value($(id))]));
-      // Only what differs from the page's own starting values goes in the link, so it stays short.
-      const read = () => {
-        const o = {};
-        for (const id of FIELDS) { const f = $(id); if (f && value(f) !== DEFAULTS[id]) o[id] = value(f); }
-        return o;
-      };
-      const apply = (o) => {
-        for (const id of FIELDS) {
-          const f = $(id);
-          if (!f || !(id in o)) continue;
-          if (f.type === 'checkbox') f.checked = !!o[id];
-          else if (f.tagName === 'SELECT' && ![...f.options].some((op) => op.value === String(o[id]))) continue;
-          else f.value = o[id];
-          f.dispatchEvent(new Event('input', { bubbles: true }));
-          f.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-        const run = RUN && $(RUN);
-        if (run?.tagName === 'FORM') run.requestSubmit(); else run?.click();
-      };
-      const show = (url) => {
-        document.querySelector('.share-link-out')?.remove();
-        const box = document.createElement('div');
-        box.className = 'share-link-out';
-        box.setAttribute('role', 'status');
-        box.innerHTML = '<span>Link copied</span><input readonly aria-label="Shareable link"><button type="button">Close</button>';
-        box.querySelector('input').value = url;
-        box.querySelector('button').addEventListener('click', () => box.remove());
-        document.body.append(box);
-        return box;
-      };
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn share-link-btn';
-      btn.title = 'Copy a link that reopens this demo with your current inputs';
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copy link</span>';
-      btn.addEventListener('click', async () => {
-        const url = `${location.origin}${location.pathname}?s=${enc(read())}`;
-        btn.dataset.link = url;
-        const box = show(url);
-        try { await navigator.clipboard.writeText(url); }
-        catch { box.querySelector('span').textContent = 'Copy this link:'; box.querySelector('input').select(); }
-        if (url.length > 8000) box.querySelector('span').textContent = 'Long link (some apps may cut it):';
-      });
-      // In the header's action row when it fits; on its own row under the header when it would push the page sideways.
-      const actions = document.querySelector('header .actions') || document.querySelector('.actions');
-      const row = document.createElement('div');
-      row.className = 'share-link-row';
-      const place = () => {
-        if (!actions) { if (!row.isConnected) { row.append(btn); document.body.prepend(row); } return; }
-        if (btn.parentElement !== actions) actions.append(btn);
-        if (actions.getBoundingClientRect().right > document.documentElement.clientWidth + 1) {
-          row.append(btn);
-          (actions.closest('header') || actions).after(row);
-        } else row.remove();
-      };
-      place();
-      let resizeTimer = 0;
-      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(place, 150); });
-      const s = new URLSearchParams(location.search).get('s');
-      if (s) {
-        let o = null;
-        try { o = dec(s); } catch { /* a damaged link just opens the demo as normal */ }
-        if (o && typeof o === 'object') {
-          const go = () => setTimeout(() => apply(o), 80);
-          if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
-        }
-      }
-    })();
-  </script>
-  <!-- site-fixes-js --><script>
-    (() => {
-      const FOCUSABLE = 'a[href],button,input,select,textarea,[tabindex]';
-      const fix = () => {
-        for (const el of document.querySelectorAll('body *')) {
-          if (el.hasAttribute('tabindex') || el.closest('svg')) continue;
-          const cs = getComputedStyle(el);
-          if (!/(auto|scroll)/.test(cs.overflowX + cs.overflowY)) continue;
-          if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1) continue;
-          if (el.querySelector(FOCUSABLE)) continue;
-          el.tabIndex = 0;
-          el.setAttribute('data-scroll-focus', '');
-        }
-      };
-      let t = 0;
-      const soon = () => { clearTimeout(t); t = setTimeout(fix, 400); };
-      window.addEventListener('load', () => { fix(); new MutationObserver(soon).observe(document.body, { childList: true, subtree: true }); });
-      window.addEventListener('resize', soon);
-    })();
-  </script>
-  
+<script type="module" src="app.js"></script>
 <!-- fx:v2 --><script type="module" src="fx.js"></script><!-- /fx:v2 -->
 </body>
 </html>

@@ -6,6 +6,16 @@
 
 **Live demo:** https://umer-78.github.io/timeseries-forecasting/
 
+In the demo you can:
+
+- forecast the sample series, one you make up, or your own CSV, with a range taken from past misses, and save the result
+- stand at any earlier date and watch eight models forecast what they couldn't have known
+- wind the series round a post in 3D to find the rhythm its peaks line up on
+- take Holt-Winters apart into level, trend and season, and see what each setting does
+- see all 216 settings in rehearsal and on the held-back year, where the best in rehearsal isn't the best
+
+Your own file stays in the browser.
+
 Time series forecasting in Python, with no dependencies: baselines, exponential
 smoothing, a parameter search, and rolling-origin backtesting that does not lie
 to you about how good the model is.
@@ -25,6 +35,7 @@ mean                 2.328   15,314.77   17,386.15    22.9%
 ```
 
 - **50 tests**, Python 3.11–3.14, no runtime dependencies (matplotlib only for charts)
+- **13 more** cover the demo: the page's parts, and its JavaScript against this package: forecasts, league tables and searches agree to nine digits
 - Baselines are first-class, because a model that cannot beat "next January looks
   like last January" is not worth running
 
@@ -37,6 +48,7 @@ git clone https://github.com/umer-78/timeseries-forecasting.git
 cd timeseries-forecasting
 pip install -e ".[dev]"
 pytest -q                                     # 50 tests
+node --test tests/web/*.test.mjs              # 13 tests of the demo, needs Node 22+
 
 forecast describe  data/monthly-sales.csv
 forecast compare   data/monthly-sales.csv -h2 6 --initial 36 --step 3
@@ -178,7 +190,9 @@ src/forecast/plots.py      charts (matplotlib optional)
 src/forecast/cli.py        the `forecast` command
 data/                      two sample series, regenerated from a fixed seed
 tools/make_data.py         the generator; CI fails if the output drifts
-tests/                     50 tests
+tools/export_demo.py       copies the series into the demo and records the numbers it must match
+docs/forecast.js           the same models, backtest and search for the browser
+tests/                     50 tests, plus 13 for the demo in tests/web
 ```
 
 ## Not included
