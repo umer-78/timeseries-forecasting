@@ -1,31 +1,358 @@
 /* time series: a quiet instrument. Big sentences that state the finding, one chart to a thought. */
-.card { min-width: 0; max-width: 100%; }
-.card > h2 { font-size: clamp(27px, 3.7vw, 43px) !important; line-height: 1.1; letter-spacing: -.035em; margin: 4px 0 12px !important; }
-.card h3 { font-size: 18px; margin: 0 0 14px; letter-spacing: -.015em; }
-.lead { font-size: 17.5px !important; }
-.big-line { font: 600 clamp(19px, 2.2vw, 26px)/1.36 var(--font); letter-spacing: -.025em; max-width: 34em; margin: 20px 0; text-wrap: pretty; } .big-line.small { font-size: 18px; line-height: 1.48; }
-.big-line mark { background: none; color: inherit; border-bottom: .2em solid color-mix(in oklab, var(--accent) 45%, transparent); padding-bottom: .02em; }
-.fine { font-size: 14.5px; line-height: 1.55; color: var(--w-dim); max-width: 74ch; margin: 8px 0 0; }
-.problem { color: var(--bad); font-weight: 600; font-size: 15px; margin: 12px 0 0; }
-.drop { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; } .drop.over { outline: 3px dashed var(--accent); outline-offset: 10px; }
-.drop label.btn { margin: 0; cursor: pointer; min-height: 36px; padding: 7px 14px; font-size: 14px; } .drop input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; } .drop input[type=file]:focus-visible + *, .drop label.btn:has(+ input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
-#colBox { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; } #colBox[hidden] { display: none; } #colBox select { padding: 7px 10px; }
-.maker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 14px 28px; align-items: end; margin-top: 18px; } .maker[hidden] { display: none; }
-.ahead { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 16px 48px; align-items: center; margin: 24px 0 14px; } .ahead .big-line { margin: 0; }
-.after { display: flex; gap: 14px 32px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 14px; } .after .fine { flex: 1 1 420px; margin: 0; }
-.waiting :is(#nextChart, .ahead .big-line, .after) { opacity: .45; transition: opacity .2s .1s; }
-.walk { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: end; margin-bottom: 16px; } .walk .wide { flex: 1 1 280px; }
-.league { display: grid; --one: 50%; position: relative; }
-:root[data-world] .league button.row { display: grid; grid-template-columns: 168px minmax(0, 1fr) 84px; gap: 16px; align-items: center; width: 100%; min-height: 42px; padding: 5px 10px; border: 0; border-radius: 8px; background: none; box-shadow: none; text-align: left; font: 500 16px/1.25 var(--font); letter-spacing: 0; color: var(--w-ink); transform: none; }
-:root[data-world] .league button.row:hover { background: var(--w-line-soft); } :root[data-world] .league button.row[aria-pressed="true"] { background: color-mix(in oklab, var(--accent) 13%, transparent); font-weight: 650; }
-.league i { position: relative; height: 16px; display: block; } .league i em { position: absolute; inset: 0 auto 0 0; background: var(--c1); border-radius: 0 4px 4px 0; transition: width .4s cubic-bezier(.2,.8,.2,1); } .league .plain i em { background: color-mix(in oklab, var(--w-ink) 32%, transparent); } .league i::after { content: ''; position: absolute; left: var(--one); top: -13px; bottom: -13px; border-left: 1.5px dashed var(--w-dim); } .league b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
-.winder { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; } #post { height: 520px; } .winder h3 { margin-top: 26px; }
-.echoes { display: flex; align-items: center; gap: 2px; height: 120px; }
-:root[data-world] .echoes button { flex: 1 1 0; min-width: 0; min-height: 0; height: 100%; padding: 0; border: 0; border-radius: 4px; background: none; box-shadow: none; position: relative; transform: none; } .echoes button i { position: absolute; left: 12%; right: 12%; background: color-mix(in oklab, var(--w-ink) 26%, transparent); border-radius: 3px 3px 0 0; } .echoes button.down i { border-radius: 0 0 3px 3px; }
-.echoes button.top i { background: color-mix(in oklab, var(--c1) 55%, transparent); } .echoes button[aria-pressed="true"] i { background: var(--c1); } :root[data-world] .echoes button:hover { background: var(--w-line-soft); }
-#useTurn { margin-top: 18px; } #useTurn[hidden] { display: none; }
-.splitter { display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 2.5fr); gap: 44px; align-items: start; } .settings { display: grid; gap: 18px; } .settings small { display: block; font-size: 13.5px; line-height: 1.45; color: var(--w-dim); font-weight: 400; }
-.layers { display: grid; gap: 14px; } .layers h3 { margin: 0 0 2px; font-size: 15.5px; } .layers h3 span { font-weight: 400; color: var(--w-dim); }
-#cloud { margin-top: 20px; position: relative; } #cloud svg { display: block; overflow: visible; width: 100%; } #cloud text { font: 500 12.5px/1 var(--font); fill: var(--w-dim); } #cloud .who { paint-order: stroke; stroke: var(--w-panel); stroke-width: 5px; stroke-linejoin: round; font-weight: 650; fill: var(--w-ink); font-size: 13.5px; } #cloud .grid { stroke: var(--w-line-soft); } #cloud circle.t { fill: var(--c1); fill-opacity: .42; transition: cx .5s, cy .5s; } #cloud .wait { padding: 140px 0; text-align: center; color: var(--w-dim); }
-@media (max-width: 900px) { .ahead, .winder, .splitter { grid-template-columns: minmax(0, 1fr); gap: 22px; } .maker { grid-template-columns: 1fr 1fr; } #post { height: 340px; } .layers { order: -1; } }
-@media (max-width: 620px) { .maker { grid-template-columns: minmax(0, 1fr); } :root[data-world] .league button.row { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; padding: 8px 6px; } .league button.row i { grid-column: 1 / -1; grid-row: 2; height: 13px; } .league i::after { top: -4px; bottom: -4px; } .echoes { gap: 1px; } .walk > * { flex: 1 1 100% !important; } }
+.card {
+  min-width: 0;
+  max-width: 100%;
+}
+.card > h2 {
+  font-size: clamp(27px, 3.7vw, 43px) !important;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin: 4px 0 12px !important;
+}
+.card h3 {
+  font-size: 18px;
+  margin: 0 0 14px;
+  letter-spacing: -0.015em;
+}
+.lead {
+  font-size: 17.5px !important;
+}
+.big-line {
+  font: 600 clamp(19px, 2.2vw, 26px)/1.36 var(--font);
+  letter-spacing: -0.025em;
+  max-width: 34em;
+  margin: 20px 0;
+  text-wrap: pretty;
+}
+.big-line.small {
+  font-size: 18px;
+  line-height: 1.48;
+}
+.big-line mark {
+  background: none;
+  color: inherit;
+  border-bottom: 0.2em solid color-mix(in oklab, var(--accent) 45%, transparent);
+  padding-bottom: 0.02em;
+}
+.fine {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--w-dim);
+  max-width: 74ch;
+  margin: 8px 0 0;
+}
+.problem {
+  color: var(--bad);
+  font-weight: 600;
+  font-size: 15px;
+  margin: 12px 0 0;
+}
+.drop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+.drop.over {
+  outline: 3px dashed var(--accent);
+  outline-offset: 10px;
+}
+.drop label.btn {
+  margin: 0;
+  cursor: pointer;
+  min-height: 36px;
+  padding: 7px 14px;
+  font-size: 14px;
+}
+.drop input[type='file'] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.drop input[type='file']:focus-visible + *,
+.drop label.btn:has(+ input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+#colBox {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+#colBox[hidden] {
+  display: none;
+}
+#colBox select {
+  padding: 7px 10px;
+}
+.maker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 14px 28px;
+  align-items: end;
+  margin-top: 18px;
+}
+.maker[hidden] {
+  display: none;
+}
+.ahead {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 16px 48px;
+  align-items: center;
+  margin: 24px 0 14px;
+}
+.ahead .big-line {
+  margin: 0;
+}
+.after {
+  display: flex;
+  gap: 14px 32px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.after .fine {
+  flex: 1 1 420px;
+  margin: 0;
+}
+.waiting :is(#nextChart, .ahead .big-line, .after) {
+  opacity: 0.45;
+  transition: opacity 0.2s 0.1s;
+}
+.walk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+.walk .wide {
+  flex: 1 1 280px;
+}
+.league {
+  display: grid;
+  --one: 50%;
+  position: relative;
+}
+:root[data-world] .league button.row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 84px;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  font: 500 16px/1.25 var(--font);
+  letter-spacing: 0;
+  color: var(--w-ink);
+  transform: none;
+}
+:root[data-world] .league button.row:hover {
+  background: var(--w-line-soft);
+}
+:root[data-world] .league button.row[aria-pressed='true'] {
+  background: color-mix(in oklab, var(--accent) 13%, transparent);
+  font-weight: 650;
+}
+.league i {
+  position: relative;
+  height: 16px;
+  display: block;
+}
+.league i em {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--c1);
+  border-radius: 0 4px 4px 0;
+  transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.league .plain i em {
+  background: color-mix(in oklab, var(--w-ink) 32%, transparent);
+}
+.league i::after {
+  content: '';
+  position: absolute;
+  left: var(--one);
+  top: -13px;
+  bottom: -13px;
+  border-left: 1.5px dashed var(--w-dim);
+}
+.league b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.winder {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+#post {
+  height: 520px;
+}
+.winder h3 {
+  margin-top: 26px;
+}
+.echoes {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 120px;
+}
+:root[data-world] .echoes button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  box-shadow: none;
+  position: relative;
+  transform: none;
+}
+.echoes button i {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  background: color-mix(in oklab, var(--w-ink) 26%, transparent);
+  border-radius: 3px 3px 0 0;
+}
+.echoes button.down i {
+  border-radius: 0 0 3px 3px;
+}
+.echoes button.top i {
+  background: color-mix(in oklab, var(--c1) 55%, transparent);
+}
+.echoes button[aria-pressed='true'] i {
+  background: var(--c1);
+}
+:root[data-world] .echoes button:hover {
+  background: var(--w-line-soft);
+}
+#useTurn {
+  margin-top: 18px;
+}
+#useTurn[hidden] {
+  display: none;
+}
+.splitter {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 2.5fr);
+  gap: 44px;
+  align-items: start;
+}
+.settings {
+  display: grid;
+  gap: 18px;
+}
+.settings small {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--w-dim);
+  font-weight: 400;
+}
+.layers {
+  display: grid;
+  gap: 14px;
+}
+.layers h3 {
+  margin: 0 0 2px;
+  font-size: 15.5px;
+}
+.layers h3 span {
+  font-weight: 400;
+  color: var(--w-dim);
+}
+#cloud {
+  margin-top: 20px;
+  position: relative;
+}
+#cloud svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+}
+#cloud text {
+  font: 500 12.5px/1 var(--font);
+  fill: var(--w-dim);
+}
+#cloud .who {
+  paint-order: stroke;
+  stroke: var(--w-panel);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  font-weight: 650;
+  fill: var(--w-ink);
+  font-size: 13.5px;
+}
+#cloud .grid {
+  stroke: var(--w-line-soft);
+}
+#cloud circle.t {
+  fill: var(--c1);
+  fill-opacity: 0.42;
+  transition:
+    cx 0.5s,
+    cy 0.5s;
+}
+#cloud .wait {
+  padding: 140px 0;
+  text-align: center;
+  color: var(--w-dim);
+}
+@media (max-width: 900px) {
+  .ahead,
+  .winder,
+  .splitter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .maker {
+    grid-template-columns: 1fr 1fr;
+  }
+  #post {
+    height: 340px;
+  }
+  .layers {
+    order: -1;
+  }
+}
+@media (max-width: 620px) {
+  .maker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-world] .league button.row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 12px;
+    padding: 8px 6px;
+  }
+  .league button.row i {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 13px;
+  }
+  .league i::after {
+    top: -4px;
+    bottom: -4px;
+  }
+  .echoes {
+    gap: 1px;
+  }
+  .walk > * {
+    flex: 1 1 100% !important;
+  }
+}

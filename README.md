@@ -35,7 +35,7 @@ mean                 2.328   15,314.77   17,386.15    22.9%
 ```
 
 - **50 tests**, Python 3.11–3.14, no runtime dependencies (matplotlib only for charts)
-- **7 more** check the demo's JavaScript against this package: forecasts, league tables and searches agree to nine digits
+- **13 more** cover the demo: the page's parts, and its JavaScript against this package: forecasts, league tables and searches agree to nine digits
 - Baselines are first-class, because a model that cannot beat "next January looks
   like last January" is not worth running
 
@@ -48,7 +48,7 @@ git clone https://github.com/umer-78/timeseries-forecasting.git
 cd timeseries-forecasting
 pip install -e ".[dev]"
 pytest -q                                     # 50 tests
-node --test tests/web/*.test.mjs              # 7 tests of the demo, needs Node 22+
+node --test tests/web/*.test.mjs              # 13 tests of the demo, needs Node 22+
 
 forecast describe  data/monthly-sales.csv
 forecast compare   data/monthly-sales.csv -h2 6 --initial 36 --step 3
@@ -192,7 +192,7 @@ data/                      two sample series, regenerated from a fixed seed
 tools/make_data.py         the generator; CI fails if the output drifts
 tools/export_demo.py       copies the series into the demo and records the numbers it must match
 docs/forecast.js           the same models, backtest and search for the browser
-tests/                     50 tests, plus 7 for the demo in tests/web
+tests/                     50 tests, plus 13 for the demo in tests/web
 ```
 
 ## Not included
